@@ -123,6 +123,16 @@ final class GameScene: SKScene {
             stateMachine.enter(RunningState.self)
         case is RunningState:
             playerNode?.flapWings()
+        case is FinishedState:
+            guard let touch = touches.first else {
+                return
+            }
+
+            let touchedNodes = nodes(at: touch.location(in: self))
+
+            if touchedNodes.contains(where: { $0.name == NodeName.restartButton }) {
+                stateMachine.enter(InitialState.self)
+            }
         default:
             break
         }
