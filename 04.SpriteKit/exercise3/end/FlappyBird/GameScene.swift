@@ -15,8 +15,8 @@ final class GameScene: SKScene {
     var pointSound: SKAction?
     var hitSound: SKAction?
     var scoreNode: ScoreNode?
-    var getReadyNode: SKSpriteNode?
-    var restartButtonNode: SKSpriteNode?
+    var getReadyNode: GetReadyNode?
+    var restartButtonNode: RestartButtonNode?
 
     lazy var stateMachine = GameStateMachine(scene: self)
 
@@ -79,9 +79,8 @@ final class GameScene: SKScene {
         )
         addChild(scoreNode)
 
-        let getReadyNode = SKSpriteNode(imageNamed: Assets.Textures.getReady)
+        let getReadyNode = GetReadyNode()
         self.getReadyNode = getReadyNode
-        getReadyNode.zPosition = Layer.ui
         // The empty spot in the image (where its bird used to be) sits
         // ~19 % of the image height below its centre; align it with the player.
         getReadyNode.position = CGPoint(
@@ -90,10 +89,8 @@ final class GameScene: SKScene {
         )
         addChild(getReadyNode)
 
-        let restartButtonNode = SKSpriteNode(imageNamed: Assets.Textures.restart)
+        let restartButtonNode = RestartButtonNode()
         self.restartButtonNode = restartButtonNode
-        restartButtonNode.name = NodeName.restartButton
-        restartButtonNode.zPosition = Layer.ui
         restartButtonNode.position = CGPoint(
             x: size.width * 0.5,
             y: size.height * 0.35
