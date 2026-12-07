@@ -6,22 +6,19 @@
 //
 
 import SpriteKit
+import GameplayKit
 import AVFoundation
-
-enum GameState {
-    case initial
-    case running
-    case eneded
-}
 
 final class GameScene: SKScene {
     var playerNode: PlayerNode?
     var baseNode: BaseNode?
-    var gameState: GameState = .initial
-    var score = 0
     var pointSound: SKAction?
     var hitSound: SKAction?
-    var scoreNode: SKLabelNode?
+    var scoreNode: ScoreNode?
+    var getReadyNode: SKSpriteNode?
+    var restartButtonNode: SKSpriteNode?
+
+    lazy var stateMachine = GameStateMachine(scene: self)
 
     var pipes: [PipeNode] {
         children.compactMap { $0 as? PipeNode }
@@ -31,7 +28,6 @@ final class GameScene: SKScene {
         super.didMove(to: view)
 
         physicsWorld.contactDelegate = self
-        isPaused = true
 
         let backgroundNode = BackgroundNode()
         backgroundNode.anchorPoint = .zero
@@ -75,6 +71,35 @@ final class GameScene: SKScene {
         )
         addChild(rightNode)
 
+        let scoreNode = ScoreNode()
+        self.scoreNode = scoreNode
+        scoreNode.position = CGPoint(
+            x: size.width * 0.5,
+            y: size.height - 80
+        )
+        addChild(scoreNode)
+
+        let getReadyNode = SKSpriteNode(imageNamed: Assets.Textures.getReady)
+        self.getReadyNode = getReadyNode
+        getReadyNode.zPosition = Layer.ui
+        // The empty spot in the image (where its bird used to be) sits
+        // ~19 % of the image height below its centre; align it with the player.
+        getReadyNode.position = CGPoint(
+            x: size.width * 0.5,
+            y: size.height * 0.5 + getReadyNode.size.height * 0.19
+        )
+        addChild(getReadyNode)
+
+        let restartButtonNode = SKSpriteNode(imageNamed: Assets.Textures.restart)
+        self.restartButtonNode = restartButtonNode
+        restartButtonNode.name = NodeName.restartButton
+        restartButtonNode.zPosition = Layer.ui
+        restartButtonNode.position = CGPoint(
+            x: size.width * 0.5,
+            y: size.height * 0.35
+        )
+        addChild(restartButtonNode)
+
         try? AVAudioSession.sharedInstance().setCategory(.playback)
         try? AVAudioSession.sharedInstance().setActive(true)
 
@@ -86,22 +111,39 @@ final class GameScene: SKScene {
             Assets.Sounds.hit,
             waitForCompletion: false
         )
+
+        stateMachine.enter(InitialState.self)
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
 
-        switch gameState {
-        case .initial:
-            startGate()
-        case .running:
+        switch stateMachine.currentState {
+        case is InitialState:
+            stateMachine.enter(RunningState.self)
+        case is RunningState:
             playerNode?.flapWings()
-        case .eneded:
+        default:
             break
         }
     }
 
-    private func spawnPipe() {
+    func resetPlayer() {
+        guard let playerNode else {
+            return
+        }
+
+        playerNode.position = CGPoint(
+            x: size.width * 0.5,
+            y: size.height * 0.5
+        )
+        playerNode.zRotation = 0
+        playerNode.physicsBody?.velocity = .zero
+        playerNode.physicsBody?.angularVelocity = 0
+        playerNode.physicsBody?.affectedByGravity = false
+    }
+
+    func spawnPipe() {
         let spaceBetweenPipes = (playerNode?.size.height ?? .zero) * 4
 
         let lastPipePosition = pipes.last?.position.y ?? size.height * 0.5
@@ -156,32 +198,14 @@ final class GameScene: SKScene {
         )
     }
 
-    private func startGate() {
-        isPaused = false
-
-        spawnPipe()
-
-        gameState = .running
-    }
-
-    private func endGame() {
-        gameState = .eneded
-
-        pipes.forEach { $0.removeAllActions() }
-
-        if let hitSound {
-            run(hitSound)
-        }
-    }
-
     private func increaseScore(node: SKNode?) {
         guard let pipeNode = node?.parent as? PipeNode else {
             return
         }
 
-        score += 1
-
         pipeNode.removeSpaceBetweenPipes()
+
+        stateMachine.runningState?.increaseScore()
 
         if let pointSound {
             run(pointSound)
@@ -191,7 +215,7 @@ final class GameScene: SKScene {
 
 extension GameScene: SKPhysicsContactDelegate {
     func didBegin(_ contact: SKPhysicsContact) {
-        guard gameState == .running else {
+        guard stateMachine.currentState is RunningState else {
             return
         }
 
@@ -203,7 +227,7 @@ extension GameScene: SKPhysicsContactDelegate {
 
         switch noPlayerContactBody.node?.name {
         case NodeName.pipe, NodeName.base, NodeName.sceneBorder:
-            endGame()
+            stateMachine.enter(FinishedState.self)
         case NodeName.spaceBeetweenPipes:
             increaseScore(node: noPlayerContactBody.node)
         default:

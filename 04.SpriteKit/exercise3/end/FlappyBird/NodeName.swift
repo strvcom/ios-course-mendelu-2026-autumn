@@ -11,4 +11,5 @@ enum NodeName {
     static let player = "player"
     static let base = "base"
     static let sceneBorder = "sceneBorder"
+    static let restartButton = "restartButton"
 }
