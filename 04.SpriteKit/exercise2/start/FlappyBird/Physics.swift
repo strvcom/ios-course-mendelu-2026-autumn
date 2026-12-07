@@ -11,7 +11,7 @@ extension Physics {
     enum CategoryBitMask {
         static let environment: UInt32 = 0b1
         static let player: UInt32 = 0b10
-        static let spaceBetweenPipes: UInt32 = 0b11
+        static let spaceBetweenPipes: UInt32 = 0b100
     }
 }
 
