@@ -67,7 +67,7 @@ final class PlayerNode: SKSpriteNode {
         physicsBody?.applyImpulse(
             CGVector(
                 dx: 0,
-                dy: size.height * 0.7
+                dy: size.height * 0.4
             )
         )
     }

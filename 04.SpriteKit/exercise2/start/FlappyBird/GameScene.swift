@@ -53,13 +53,6 @@ final class GameScene: SKScene {
             y: size.height * 0.5
         )
         addChild(rightNode)
-
-        let pipe = PipeNode(spaceBetweenPipes: 40)
-        pipe.position = CGPoint(
-            x: size.width * 0.5,
-            y: size.height * 0.5
-        )
-        addChild(pipe)
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {

@@ -13,7 +13,6 @@
 		590415DB2B00BA8100B50C37 /* wing.wav in Resources */ = {isa = PBXBuildFile; fileRef = 590415DA2B00BA8100B50C37 /* wing.wav */; };
 		590415DE2B00BCFC00B50C37 /* Assets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 590415DD2B00BCFC00B50C37 /* Assets.swift */; };
 		590415E92B00C7D900B50C37 /* bird.atlas in Resources */ = {isa = PBXBuildFile; fileRef = 590415E82B00C7D900B50C37 /* bird.atlas */; };
-		593A872A30BED4AD00F146ED /* PipeNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593A872930BED4AA00F146ED /* PipeNode.swift */; };
 		593C611F30B59AAC006BCD5E /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593C611E30B59AA5006BCD5E /* GameScene.swift */; };
 		593C612130B59BEA006BCD5E /* Layer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593C612030B59BE7006BCD5E /* Layer.swift */; };
 		593C612330B59C61006BCD5E /* NodeName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593C612230B59C5E006BCD5E /* NodeName.swift */; };
@@ -37,7 +36,6 @@
 		590415DA2B00BA8100B50C37 /* wing.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = wing.wav; sourceTree = "<group>"; };
 		590415DD2B00BCFC00B50C37 /* Assets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Assets.swift; sourceTree = "<group>"; };
 		590415E82B00C7D900B50C37 /* bird.atlas */ = {isa = PBXFileReference; lastKnownFileType = folder.skatlas; path = bird.atlas; sourceTree = "<group>"; };
-		593A872930BED4AA00F146ED /* PipeNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipeNode.swift; sourceTree = "<group>"; };
 		593C611E30B59AA5006BCD5E /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
 		593C612030B59BE7006BCD5E /* Layer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Layer.swift; sourceTree = "<group>"; };
 		593C612230B59C5E006BCD5E /* NodeName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeName.swift; sourceTree = "<group>"; };
@@ -84,7 +82,6 @@
 		590415C12B00B89F00B50C37 /* FlappyBird */ = {
 			isa = PBXGroup;
 			children = (
-				593A872930BED4AA00F146ED /* PipeNode.swift */,
 				593C612F30B5ABA1006BCD5E /* SideNode.swift */,
 				593C612D30B5AA00006BCD5E /* TopNode.swift */,
 				593C612B30B5A2DB006BCD5E /* PlayerNode.swift */,
@@ -208,7 +205,6 @@
 				593C612C30B5A2DF006BCD5E /* PlayerNode.swift in Sources */,
 				593C612130B59BEA006BCD5E /* Layer.swift in Sources */,
 				593C611F30B59AAC006BCD5E /* GameScene.swift in Sources */,
-				593A872A30BED4AD00F146ED /* PipeNode.swift in Sources */,
 				593C612830B59EB5006BCD5E /* BackgroundNode.swift in Sources */,
 				593C612E30B5AA04006BCD5E /* TopNode.swift in Sources */,
 				593C612630B59CEC006BCD5E /* Physics.swift in Sources */,
