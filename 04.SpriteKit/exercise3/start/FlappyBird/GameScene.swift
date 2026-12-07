@@ -6,22 +6,18 @@
 //
 
 import SpriteKit
+import GameplayKit
 import AVFoundation
-
-enum GameState {
-    case initial
-    case running
-    case eneded
-}
 
 final class GameScene: SKScene {
     var playerNode: PlayerNode?
     var baseNode: BaseNode?
-    var gameState: GameState = .initial
     var score = 0
     var pointSound: SKAction?
     var hitSound: SKAction?
-    var scoreNode: SKLabelNode?
+    var getReadyNode: GetReadyNode?
+
+    lazy var stateMachine = GameStateMachine(scene: self)
 
     var pipes: [PipeNode] {
         children.compactMap { $0 as? PipeNode }
@@ -75,6 +71,16 @@ final class GameScene: SKScene {
         )
         addChild(rightNode)
 
+        let getReadyNode = GetReadyNode()
+        self.getReadyNode = getReadyNode
+        // The empty spot in the image (where its bird used to be) sits
+        // ~19 % of the image height below its centre; align it with the player.
+        getReadyNode.position = CGPoint(
+            x: size.width * 0.5,
+            y: size.height * 0.5 + getReadyNode.size.height * 0.19
+        )
+        addChild(getReadyNode)
+
         try? AVAudioSession.sharedInstance().setCategory(.playback)
         try? AVAudioSession.sharedInstance().setActive(true)
 
@@ -86,17 +92,19 @@ final class GameScene: SKScene {
             Assets.Sounds.hit,
             waitForCompletion: false
         )
+
+        stateMachine.enter(InitialState.self)
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
 
-        switch gameState {
-        case .initial:
-            startGate()
-        case .running:
+        switch stateMachine.currentState {
+        case is InitialState:
+            startGame()
+        case is RunningState:
             playerNode?.flapWings()
-        case .eneded:
+        default:
             break
         }
     }
@@ -156,16 +164,18 @@ final class GameScene: SKScene {
         )
     }
 
-    private func startGate() {
+    private func startGame() {
         isPaused = false
+
+        getReadyNode?.isHidden = true
 
         spawnPipe()
 
-        gameState = .running
+        stateMachine.enter(RunningState.self)
     }
 
     private func endGame() {
-        gameState = .eneded
+        stateMachine.enter(FinishedState.self)
 
         pipes.forEach { $0.removeAllActions() }
 
@@ -191,7 +201,7 @@ final class GameScene: SKScene {
 
 extension GameScene: SKPhysicsContactDelegate {
     func didBegin(_ contact: SKPhysicsContact) {
-        guard gameState == .running else {
+        guard stateMachine.currentState is RunningState else {
             return
         }
 
