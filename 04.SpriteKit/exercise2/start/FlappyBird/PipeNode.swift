@@ -27,8 +27,6 @@ final class PipeNode: SKNode {
         createDownPipe(texture: pipeTexture)
 
         zPosition = Layer.pipe
-
-        createSpaceBetweenPipes()
     }
     
     required init?(coder aDecoder: NSCoder) {
@@ -65,31 +63,5 @@ final class PipeNode: SKNode {
             x: 0,
             y: -pipe.size.height * 0.5 - spaceBetweenPipes * 0.5
         )
-        addChild(pipe)
-    }
-
-    private func createSpaceBetweenPipes() {
-        let spaceNode = SKNode()
-        spaceNode.name = NodeName.spaceBeetweenPipes
-        spaceNode.physicsBody = SKPhysicsBody(
-            rectangleOf: CGSize(
-                width: 1,
-                height: spaceBetweenPipes
-            )
-        )
-        spaceNode.physicsBody?.categoryBitMask = Physics.CategoryBitMask.spaceBetweenPipes
-        spaceNode.physicsBody?.collisionBitMask = 0
-        spaceNode.physicsBody?.contactTestBitMask = Physics.ContactTestBitMask.spaceBetweenPipes
-        spaceNode.physicsBody?.isDynamic = false
-
-        addChild(spaceNode)
-    }
-
-    func removeSpaceBetweenPipes() {
-        guard let spaceNode = childNode(withName: NodeName.spaceBeetweenPipes) else {
-            return
-        }
-
-        spaceNode.removeFromParent()
     }
 }
