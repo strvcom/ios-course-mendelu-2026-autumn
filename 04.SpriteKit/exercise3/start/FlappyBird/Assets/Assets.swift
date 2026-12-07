@@ -17,6 +17,7 @@ extension Assets {
         static let base = "base"
         static let bird = "bird"
         static let getReady = "getReady"
+        static let restart = "restart"
     }
 }
 

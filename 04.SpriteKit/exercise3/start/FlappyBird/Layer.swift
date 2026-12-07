@@ -10,4 +10,5 @@ enum Layer {
     static let base: Double = 2
     static let pipe: Double = 1
     static let player: Double = 3
+    static let ui: Double = 4
 }
