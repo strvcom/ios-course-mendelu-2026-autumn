@@ -15,7 +15,7 @@ final class GameScene: SKScene {
     var score = 0
     var pointSound: SKAction?
     var hitSound: SKAction?
-    var getReadyNode: SKSpriteNode?
+    var getReadyNode: GetReadyNode?
 
     lazy var stateMachine = GameStateMachine(scene: self)
 
@@ -71,9 +71,8 @@ final class GameScene: SKScene {
         )
         addChild(rightNode)
 
-        let getReadyNode = SKSpriteNode(imageNamed: Assets.Textures.getReady)
+        let getReadyNode = GetReadyNode()
         self.getReadyNode = getReadyNode
-        getReadyNode.zPosition = Layer.ui
         // The empty spot in the image (where its bird used to be) sits
         // ~19 % of the image height below its centre; align it with the player.
         getReadyNode.position = CGPoint(

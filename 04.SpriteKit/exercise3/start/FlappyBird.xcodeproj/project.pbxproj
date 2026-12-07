@@ -32,6 +32,7 @@
 		C348854A0A54111C53B0AB74 /* InitialState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99BC3B911828C292AF3CD5FB /* InitialState.swift */; };
 		0EEF3911155A3AE8D24BA447 /* RunningState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD5FD60771283AC9CB78DEE /* RunningState.swift */; };
 		AB2928F668E5B5F4889762E3 /* FinishedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FC7511703E2B7436BA7FC1 /* FinishedState.swift */; };
+		DBDF0E5C853F32D66FE117A4 /* GetReadyNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99DB27805189154CF95D00AA /* GetReadyNode.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -62,6 +63,7 @@
 		99BC3B911828C292AF3CD5FB /* InitialState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialState.swift; sourceTree = "<group>"; };
 		1CD5FD60771283AC9CB78DEE /* RunningState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningState.swift; sourceTree = "<group>"; };
 		48FC7511703E2B7436BA7FC1 /* FinishedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishedState.swift; sourceTree = "<group>"; };
+		99DB27805189154CF95D00AA /* GetReadyNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetReadyNode.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,6 +98,7 @@
 			children = (
 				7B9A1AB759FAA1D1A11B2C57 /* GameState */,
 				96121F324016E84D5A27E7C7 /* ScoreNode.swift */,
+				99DB27805189154CF95D00AA /* GetReadyNode.swift */,
 				593A872930BED4AA00F146ED /* PipeNode.swift */,
 				593C612F30B5ABA1006BCD5E /* SideNode.swift */,
 				593C612D30B5AA00006BCD5E /* TopNode.swift */,
@@ -232,6 +235,7 @@
 				593C612130B59BEA006BCD5E /* Layer.swift in Sources */,
 				593C611F30B59AAC006BCD5E /* GameScene.swift in Sources */,
 				593A872A30BED4AD00F146ED /* PipeNode.swift in Sources */,
+				DBDF0E5C853F32D66FE117A4 /* GetReadyNode.swift in Sources */,
 				5C1ADE7DBB0B6B71EE034768 /* ScoreNode.swift in Sources */,
 				69B297F3A23921CCD11EEB30 /* GameStateMachine.swift in Sources */,
 				C348854A0A54111C53B0AB74 /* InitialState.swift in Sources */,
