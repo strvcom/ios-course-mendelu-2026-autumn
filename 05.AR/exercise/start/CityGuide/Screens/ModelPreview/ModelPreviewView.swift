@@ -28,3 +28,9 @@ struct ModelPreviewView: View {
         }
     }
 }
+
+// MARK: - Gestures
+private extension ModelPreviewView { }
+
+// MARK: - Entities
+private extension ModelPreviewView { }
