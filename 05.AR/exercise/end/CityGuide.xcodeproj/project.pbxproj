@@ -861,6 +861,7 @@
 				DEVELOPMENT_TEAM = TZU9PH779D;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Playing with RealityKit";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "I need access to your location to move the map";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -894,6 +895,7 @@
 				DEVELOPMENT_TEAM = TZU9PH779D;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Playing with RealityKit";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "I need access to your location to move the map";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
